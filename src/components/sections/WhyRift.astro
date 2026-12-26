@@ -3,37 +3,45 @@ const reasons = [
   {
     title: 'Paham Konteks Lokal',
     description: 'Kami tahu cara kerja bisnis Indonesia. Dari integrasi payment gateway lokal sampai strategi komunikasi yang sesuai budaya pasar Anda.',
+    icon: 'M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.800 7 12 7 12Z M12 11.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z',
   },
   {
     title: 'Fokus ke Hasil Bisnis',
     description: 'Website bukan cuma tampilan. Kami desain setiap elemen untuk mendorong aksi: inquiry, pembelian, atau konversi yang Anda targetkan.',
+    icon: 'M4 20 20 4 M11 4h9v9',
   },
   {
     title: 'Teknologi yang Tepat',
     description: 'Tidak ada solusi one-size-fits-all. Kami pilih stack teknologi berdasarkan skala, budget, dan kebutuhan jangka panjang bisnis Anda.',
+    icon: 'm8 7-5 5 5 5 m8-10 5 5-5 5',
   },
   {
     title: 'Support Jangka Panjang',
     description: 'Hubungan tidak berhenti setelah launch. Kami siap bantu maintenance, update fitur, dan scaling saat bisnis Anda berkembang.',
+    icon: 'M20 11a8 8 0 0 0-14-4L4 9 M4 4v5h5 M4 13a8 8 0 0 0 14 4l2-2 M20 20v-5h-5',
   },
 ];
 ---
 
 <section id="kenapa" class="py-128 max-lg:py-96 max-md:py-64">
   <div class="container">
-    <div class="grid grid-cols-12 gap-24 max-lg:grid-cols-1">
-      <div class="col-span-4 max-lg:col-span-1 max-lg:col-start-1">
-        <h2>Kenapa Rift Studio</h2>
-      </div>
-
-      <div class="col-span-8 max-lg:col-span-1 max-lg:col-start-1 grid grid-cols-2 gap-32 max-md:grid-cols-1">
-        {reasons.map((reason) => (
-          <div>
-            <h3 class="mb-12">{reason.title}</h3>
-            <p class="text-text-muted text-base">{reason.description}</p>
-          </div>
-        ))}
-      </div>
+    <div class="mb-64 max-md:mb-40">
+      <p class="mb-16 text-[13px] font-medium uppercase tracking-[0.16em] text-primary-text">Kenapa Rift Studio</p>
+      <h2 class="max-w-[20ch] text-balance">Bukan sekadar bikin website, lalu ditinggal.</h2>
     </div>
+
+    <ul class="grid grid-cols-2 border-l border-t border-border max-md:grid-cols-1">
+      {reasons.map((reason) => (
+        <li class="group border-b border-r border-border p-40 max-md:p-24">
+          <span class="mb-40 flex h-48 w-48 items-center justify-center bg-primary text-white transition-transform group-hover:-translate-y-[4px] motion-reduce:transform-none max-md:mb-24" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d={reason.icon} />
+            </svg>
+          </span>
+          <h3 class="mb-12">{reason.title}</h3>
+          <p class="max-w-[48ch] text-base text-text-muted">{reason.description}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>

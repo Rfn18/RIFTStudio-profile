@@ -1,48 +1,43 @@
 ---
 const steps = [
-  {
-    number: '01',
-    title: 'Konsultasi',
-    description: 'Kami dengar kebutuhan bisnis Anda, pahami target pasar, dan diskusikan solusi yang paling tepat.',
-  },
-  {
-    number: '02',
-    title: 'Desain',
-    description: 'Mockup dan prototype interaktif untuk memastikan tampilan dan flow sesuai ekspektasi sebelum development.',
-  },
-  {
-    number: '03',
-    title: 'Development',
-    description: 'Kami bangun website atau aplikasi dengan teknologi modern, clean code, dan best practices.',
-  },
-  {
-    number: '04',
-    title: 'Revisi',
-    description: 'Kami review bersama, terima feedback, dan lakukan penyesuaian sampai Anda puas dengan hasilnya.',
-  },
-  {
-    number: '05',
-    title: 'Launch',
-    description: 'Deploy ke server, setup domain, dan pastikan semua berjalan lancar. Anda siap menerima pelanggan.',
-  },
+  { title: 'Konsultasi', output: 'Rencana solusi', description: 'Kami dengar kebutuhan bisnis Anda, pahami target pasar, dan diskusikan solusi yang paling tepat.' },
+  { title: 'Desain', output: 'Mockup & prototype', description: 'Mockup dan prototype interaktif untuk memastikan tampilan dan flow sesuai ekspektasi sebelum development.' },
+  { title: 'Development', output: 'Website / aplikasi', description: 'Kami bangun website atau aplikasi dengan teknologi modern, clean code, dan best practices.' },
+  { title: 'Revisi', output: 'Versi final', description: 'Kami review bersama, terima feedback, dan lakukan penyesuaian sampai Anda puas dengan hasilnya.' },
+  { title: 'Launch', output: 'Online di domain Anda', description: 'Deploy ke server, setup domain, dan pastikan semua berjalan lancar. Anda siap menerima pelanggan.' },
 ];
 ---
 
 <section id="proses" class="container py-128 max-lg:py-96 max-md:py-64">
   <div class="mb-64 max-md:mb-40">
-    <h2>Proses</h2>
+    <p class="mb-16 text-[13px] font-medium uppercase tracking-[0.16em] text-primary-text">Proses</p>
+    <h2 class="max-w-[20ch] text-balance">Lima langkah dari ngobrol sampai online.</h2>
   </div>
 
-  <div class="grid grid-cols-5 gap-24 max-lg:grid-cols-2 max-md:grid-cols-1">
-    {steps.map((step) => (
-      <div class="relative">
-        <div class="absolute top-0 left-0 right-0 h-px bg-border" />
-        <div class="pt-24">
-          <div class="text-xs text-text-muted mb-12">{step.number}</div>
-          <h3 class="mb-12">{step.title}</h3>
-          <p class="text-text-muted text-sm">{step.description}</p>
-        </div>
-      </div>
+  <ol class="grid grid-cols-5 gap-24 max-lg:grid-cols-1 max-lg:gap-0">
+    {steps.map((step, i) => (
+      <li class="relative flex flex-col border-t-2 border-border pt-32 max-lg:border-l-2 max-lg:border-t-0 max-lg:pb-40 max-lg:pl-32 max-lg:pt-0">
+        <span class="node absolute flex h-[40px] w-[40px] items-center justify-center bg-primary text-[13px] font-medium text-white" aria-hidden="true">
+          {String(i + 1).padStart(2, '0')}
+        </span>
+        <h3 class="mb-12">{step.title}</h3>
+        <p class="mb-24 text-sm text-text-muted">{step.description}</p>
+        <p class="mt-auto border-t border-border pt-12 text-[13px]">
+          <span class="block text-text-muted">Hasil</span>
+          <strong>{step.output}</strong>
+        </p>
+      </li>
     ))}
-  </div>
+  </ol>
 </section>
+
+<style>
+  /* kotak nomor duduk tepat di atas garis timeline */
+  .node { top: -21px; left: 0; }
+
+  @media (max-width: 1023px) {
+    .node { top: 0; left: -21px; }
+    li { padding-left: 40px; }
+    li:last-child { padding-bottom: 0; }
+  }
+</style>

@@ -12,57 +12,35 @@ const contacts = [
   { label: 'Email', href: 'mailto:rinofaster89@gmail.com' },
   { label: 'Instagram', href: 'https://instagram.com/fsterinouu/' },
 ];
+
+const link = 'inline-block py-[4px] text-[15px] text-text-muted transition-colors hover:text-primary-text';
 ---
 
-<footer class="border-t border-border">
-  <div class="container py-64">
-    <div class="grid grid-cols-12 gap-24 max-lg:grid-cols-1">
-      <div class="col-span-5 max-lg:col-span-1 max-lg:col-start-1">
-        <a href="/" class="inline-block mb-24" aria-label="Rift Studio Home">
-          <img 
-            src="/logo/logo-blue.svg" 
-            alt="Rift Studio" 
-            class="h-24 w-auto dark:hidden"
-          />
-          <img 
-            src="/logo/logo-white.svg" 
-            alt="Rift Studio" 
-            class="h-24 w-auto hidden dark:block"
-          />
+<footer class="overflow-hidden border-t border-border">
+  <div class="container pt-64 pb-32">
+    <div class="grid grid-cols-12 gap-32 max-lg:grid-cols-2 max-md:grid-cols-1">
+      <div class="col-span-6 max-lg:col-span-2 max-md:col-span-1">
+        <a href="/" class="mb-20 inline-block" aria-label="Rift Studio Home">
+          <img src="/logo/logo-blue-single.svg" alt="" class="h-[35px] w-auto dark:hidden" />
+          <img src="/logo/logo-white-single.svg" alt="" class="hidden h-[35px] w-auto dark:block" />
         </a>
-        <p class="text-text-muted text-sm max-w-none">
-          Moving Forward, Staying Rooted.
-        </p>
+        <p class="max-w-[36ch] text-base text-text-muted">Studio software independen dari Indonesia. Website dan aplikasi untuk usaha yang mau maju.</p>
       </div>
 
-      <nav class="col-span-3 col-start-7 max-lg:col-span-1 max-lg:col-start-1">
-        <h3 class="text-sm font-semibold mb-16">Navigasi</h3>
-        <ul class="space-y-12">
-          {footerNav.map((link) => (
-            <li>
-              <a 
-                href={link.href}
-                class="text-sm text-text-muted hover:text-primary-text transition-colors"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+      <nav aria-label="Navigasi footer" class="col-span-3 max-lg:col-span-1">
+        <h3 class="mb-16 text-[13px] font-medium uppercase tracking-[0.16em]">Navigasi</h3>
+        <ul>{footerNav.map((item) => <li><a href={item.href} class={link}>{item.label}</a></li>)}</ul>
       </nav>
 
-      <div class="col-span-3 col-start-10 max-lg:col-span-1 max-lg:col-start-1">
-        <h3 class="text-sm font-semibold mb-16">Kontak</h3>
-        <ul class="space-y-12">
+      <div class="col-span-3 max-lg:col-span-1">
+        <h3 class="mb-16 text-[13px] font-medium uppercase tracking-[0.16em]">Kontak</h3>
+        <ul>
           {contacts.map((contact) => (
             <li>
-              <a 
-                href={contact.href}
-                class="text-sm text-text-muted hover:text-primary-text transition-colors"
+              <a href={contact.href} class={link}
                 target={contact.href.startsWith('http') ? '_blank' : undefined}
-                rel={contact.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-              >
-                {contact.label}
+                rel={contact.href.startsWith('http') ? 'noopener noreferrer' : undefined}>
+                {contact.label} ↗
               </a>
             </li>
           ))}
@@ -70,10 +48,13 @@ const contacts = [
       </div>
     </div>
 
-    <div class="mt-64 pt-24 border-t border-border">
-      <p class="text-sm text-text-muted">
-        © {new Date().getFullYear()} Rift Studio. All rights reserved.
-      </p>
+    <p class="mt-64 whitespace-nowrap text-[clamp(56px,17vw,220px)] font-bold leading-[0.9] tracking-[-0.05em] text-primary-text" aria-hidden="true">
+      RIFT<span class="text-[0.3em] font-medium tracking-normal"> Studio</span>
+    </p>
+
+    <div class="mt-32 flex justify-between gap-16 border-t border-border pt-24 text-sm text-text-muted max-md:flex-col">
+      <p>© {new Date().getFullYear()} Rift Studio. All rights reserved.</p>
+      <p>Moving Forward, Staying Rooted.</p>
     </div>
   </div>
 </footer>

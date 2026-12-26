@@ -51,7 +51,7 @@ export default function BeforeAfterSlider({
 
   return (
     <div
-      className="relative w-full aspect-video max-md:aspect-[4/5] overflow-hidden rounded-panel bg-surface cursor-ew-resize select-none touch-pan-y"
+      className="relative w-full aspect-video overflow-hidden rounded-panel bg-surface cursor-ew-resize select-none touch-pan-y"
       role="slider"
       tabIndex={0}
       aria-label={`Perbandingan. ${beforeAlt}. ${afterAlt}`}
@@ -95,9 +95,11 @@ export default function BeforeAfterSlider({
           <ChevronRight className="w-16 h-16" />
         </div>
       </div>
-      <span className={`${label} top-16 left-16`}>Sebelum</span>
-      <span className={`${label} top-16 right-16`}>Sesudah</span>
-      <span className={`${label} bottom-16 left-16`}>Contoh konsep</span>
+      <span className={`${label} top-16 left-16`}>Sesudah</span>
+      <span className={`${label} top-16 right-16`}>Sebelum</span>
+      <span className={`${label} bottom-16 left-16 max-md:hidden`}>
+        Redesain Angkasa Jaya
+      </span>
     </div>
   );
 }

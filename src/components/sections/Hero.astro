@@ -2,9 +2,9 @@
 import BeforeAfterSlider from '../interactive/BeforeAfterSlider';
 
 const masalah = [
-  { sebelum: 'Harga harus tanya lewat DM', sesudah: 'Menu dan harga langsung terlihat' },
-  { sebelum: 'Alamat dan jam buka tidak jelas', sesudah: 'Lokasi dan jam buka di satu halaman' },
-  { sebelum: 'Calon pembeli ragu, lalu pergi', sesudah: 'Tombol pesan selalu siap diklik' },
+  { sebelum: 'Banner ramai, pesan utama tenggelam', sesudah: 'Headline jelas sejak layar pertama' },
+  { sebelum: 'Menu tersembunyi di balik ikon', sesudah: 'Armada, layanan, dan lokasi langsung terlihat' },
+  { sebelum: 'Tombol chat kecil di pojok', sesudah: 'Tombol konsultasi jelas di bagian utama' },
 ];
 ---
 
@@ -12,47 +12,45 @@ const masalah = [
   <div class="hero-grid" aria-hidden="true"></div>
 
   <div class="container pt-128 pb-96 max-lg:pt-96 max-lg:pb-64">
-    <p class="mb-24 flex items-center gap-12 text-[13px] font-medium uppercase tracking-[0.16em]">
+    <p class="mb-24 flex items-center gap-8 text-[13px] font-medium uppercase tracking-[0.16em]">
       <span class="h-8 w-8 bg-primary" aria-hidden="true"></span>
       Website untuk usaha lokal
     </p>
 
-    <h1 class="mb-40 max-w-[16ch] text-[clamp(40px,6.5vw,88px)] leading-[1.02] tracking-[-0.03em] text-balance">
+    <h1 class="mb-40 text-[clamp(40px,5.5vw,72px)] leading-[1.02] tracking-[-0.03em] text-balance">
       Pelanggan sudah cari usahamu.
-      <span class="text-primary-text">Apa yang mereka temukan?</span>
+      <span class="block text-primary-text">Apa yang mereka temukan?</span>
     </h1>
 
-    <div class="grid grid-cols-12 items-end gap-24 mb-64 max-lg:grid-cols-1 max-lg:mb-40">
-      <p class="col-span-5 max-lg:col-span-1 text-[18px] leading-[1.6]">
-        Kalau yang muncul cuma profil berantakan, mereka pindah ke sebelah.
-        Rift Studio bikin website yang membuat usahamu meyakinkan sejak pertama dibuka.
-      </p>
+    <p class="mb-32 max-w-[52ch] text-[18px] leading-[1.6]">
+      Kalau yang muncul cuma profil berantakan, mereka pindah ke sebelah.
+      Rift Studio bikin website yang membuat usahamu meyakinkan sejak pertama dibuka.
+    </p>
 
-      <div class="col-span-6 col-start-7 max-lg:col-span-1 max-lg:col-start-1 flex justify-end gap-16 max-lg:flex-col">
-        <a href="https://wa.me/6289506027877" class="inline-flex items-center justify-center gap-8 h-56 px-32 rounded-button font-medium text-[15px] bg-primary hover:bg-primary-hover text-white transition active:scale-97">
-          Konsultasi Gratis <span aria-hidden="true">→</span>
-        </a>
-        <a href="#portfolio" class="inline-flex items-center justify-center h-56 px-32 rounded-button border border-current font-medium text-[15px] transition hover:text-primary-text active:scale-97">
-          Lihat Portfolio
-        </a>
-      </div>
+    <div class="mb-64 flex gap-16 max-lg:mb-40 max-lg:flex-col">
+      <a href="https://wa.me/6289506027877" class="inline-flex items-center justify-center gap-8 h-48 px-24 rounded-button font-medium text-[15px] bg-primary hover:bg-primary-hover text-white transition active:scale-97">
+        Konsultasi Gratis <span aria-hidden="true">→</span>
+      </a>
+      <a href="#portfolio" class="inline-flex items-center justify-center h-48 px-24 rounded-button border border-current font-medium text-[15px] transition hover:text-primary-text active:scale-97">
+        Lihat Portfolio
+      </a>
     </div>
 
     <!-- Kolom pencarian: memvisualkan hook "pelanggan sudah cari usahamu" -->
-    <div class="search mb-16" aria-hidden="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <div class="search mb-16 w-full" aria-hidden="true">
+      <svg class="mr-4" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" />
       </svg>
-      <span class="query">kopi senja menu dan harga</span>
+      <span class="query">sewa mobil kediri</span>
       <span class="caret"></span>
     </div>
 
     <BeforeAfterSlider
       client:load
-      beforeImage="/projects/before.png"
-      afterImage="/projects/after.png"
-      beforeAlt="Sebelum: profil media sosial Kopi Senja berantakan, pertanyaan harga tidak terjawab, tidak ada menu atau alamat"
-      afterAlt="Sesudah: website Kopi Senja dengan foto, menu, harga, jam buka, lokasi, dan tombol pesan"
+      beforeImage="/projects/after.webp"
+      afterImage="/projects/before.webp"
+      beforeAlt="Sebelum: website lama Angkasa Jaya Sewa Mobil dengan banner besar dan teks kecil"
+      afterAlt="Sesudah: redesain website Angkasa Jaya dengan foto mobil, headline jelas, dan tombol pilih armada"
     />
 
     <ul class="mt-32 grid grid-cols-3 gap-24 max-lg:grid-cols-1">
@@ -81,9 +79,8 @@ const masalah = [
   .search {
     display: flex;
     align-items: center;
-    gap: 12px;
-    width: fit-content;
-    max-width: 100%;
+    gap: 4px;
+    box-sizing: border-box;
     padding: 14px 20px;
     border: 1px solid currentColor;
     border-radius: 999px;
@@ -92,7 +89,7 @@ const masalah = [
   .query {
     white-space: nowrap;
     overflow: hidden;
-    animation: type 1.6s steps(25) 0.4s both;
+    animation: type 1.6s steps(17) 0.4s both;
   }
 
   .caret {

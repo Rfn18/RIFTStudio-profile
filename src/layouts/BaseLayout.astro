@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { 
-  title = 'Rift Studio - Website & Aplikasi Custom untuk Bisnis Anda',
+  title = 'RIFT Studio — Website & Aplikasi Profesional',
   description = 'Rift Studio membantu usaha Anda terlihat meyakinkan dengan website profesional dan aplikasi custom. Konsultasi gratis via WhatsApp.'
 } = Astro.props;
 ---
@@ -20,8 +20,19 @@ const {
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/logo/logo-blue-single.svg"
+      media="(prefers-color-scheme: light)"
+    />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/logo/logo-white-single.svg"
+      media="(prefers-color-scheme: dark)"
+    />
     
     <title>{title}</title>
 

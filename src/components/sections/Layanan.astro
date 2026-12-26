@@ -3,31 +3,50 @@ const services = [
   {
     title: 'Company Profile',
     description: 'Website profesional yang memperkenalkan bisnis Anda dengan kredibel. Cocok untuk perusahaan, agency, dan usaha yang ingin membangun kepercayaan.',
+    tags: ['Perusahaan', 'Agency', 'Usaha lokal'],
   },
   {
     title: 'Toko Online',
-    description: 'Platform e-commerce yang memudahkan pelanggan berbelanja. Katalog produk, keranjang belanja, payment gateway, dan dashboard admin lengkap.',
+    description: 'Platform e-commerce yang memudahkan pelanggan berbelanja, dari memilih produk sampai membayar.',
+    tags: ['Katalog produk', 'Keranjang', 'Payment gateway', 'Dashboard admin'],
   },
   {
     title: 'Sistem & Aplikasi Custom',
-    description: 'Solusi software yang dibuat khusus sesuai kebutuhan bisnis Anda. Dari automasi internal hingga aplikasi customer-facing.',
+    description: 'Solusi software yang dibuat khusus sesuai kebutuhan bisnis Anda.',
+    tags: ['Automasi internal', 'Aplikasi untuk pelanggan'],
   },
 ];
+
+const wa = (title: string) =>
+  `https://wa.me/6289506027877?text=${encodeURIComponent(`Halo Rift Studio, saya mau tanya soal ${title}.`)}`;
 ---
 
 <section id="layanan" class="container py-128 max-lg:py-96 max-md:py-64">
   <div class="grid grid-cols-12 gap-24 max-lg:grid-cols-1">
-    <div class="col-span-4 max-lg:col-span-1 max-lg:col-start-1 lg:sticky lg:top-[96px] lg:self-start">
-      <h2>Layanan</h2>
+    <div class="col-span-4 max-lg:col-span-1 lg:sticky lg:top-[96px] lg:self-start">
+      <p class="mb-16 text-[13px] font-medium uppercase tracking-[0.16em] text-primary-text">Layanan</p>
+      <h2>Apa yang bisnismu butuhkan?</h2>
     </div>
 
-    <div class="col-span-8 max-lg:col-span-1 max-lg:col-start-1 space-y-0">
-      {services.map((service, index) => (
-        <div class="border-t border-border py-32 first:border-t-0">
-          <h3 class="mb-12">{service.title}</h3>
-          <p class="text-text-muted text-base">{service.description}</p>
-        </div>
+    <ol class="col-span-8 max-lg:col-span-1">
+      {services.map((service, i) => (
+        <li class="row border-t border-border">
+          <a href={wa(service.title)} class="group grid grid-cols-[64px_1fr_48px] gap-16 py-32 max-md:grid-cols-1">
+            <span class="text-[14px] font-medium text-primary-text">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="mb-12 transition-colors group-hover:text-primary-text">{service.title}</h3>
+              <p class="mb-16 max-w-[56ch] text-base text-text-muted">{service.description}</p>
+              <ul class="flex flex-wrap gap-8">
+                {service.tags.map((tag) => (
+                  <li class="rounded-full border border-border px-12 py-[4px] text-[13px]">{tag}</li>
+                ))}
+              </ul>
+            </div>
+            <span class="arrow flex h-48 w-48 items-center justify-center rounded-full border border-border transition group-hover:bg-primary group-hover:text-white" aria-hidden="true">↗</span>
+            <span class="sr-only">Tanya lewat WhatsApp</span>
+          </a>
+        </li>
       ))}
-    </div>
+    </ol>
   </div>
 </section>

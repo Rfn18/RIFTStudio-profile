@@ -2,41 +2,25 @@
 import Accordion from '../interactive/Accordion';
 
 const faqs = [
-  {
-    question: 'Berapa lama proses pembuatan website?',
-    answer: 'Tergantung kompleksitas project. Landing page sederhana bisa selesai 1-2 minggu, website company profile 3-4 minggu, dan custom web app 6-12 minggu. Kami akan berikan timeline detail setelah konsultasi.',
-  },
-  {
-    question: 'Apakah saya bisa update konten website sendiri?',
-    answer: 'Ya, untuk paket Bisnis ke atas kami sediakan CMS (Content Management System) yang mudah digunakan. Anda bisa update teks, gambar, dan konten lain tanpa coding. Kami juga berikan training singkat.',
-  },
-  {
-    question: 'Bagaimana dengan domain dan hosting?',
-    answer: 'Kami bantu setup domain dan hosting. Untuk paket Basic dan Bisnis, biaya hosting 1 tahun pertama sudah termasuk. Domain dibeli atas nama Anda, sehingga Anda punya kontrol penuh.',
-  },
-  {
-    question: 'Apakah website mobile-friendly?',
-    answer: 'Semua website yang kami buat responsive dan dioptimasi untuk mobile, tablet, dan desktop. Kami test di berbagai device dan browser sebelum launch.',
-  },
-  {
-    question: 'Bagaimana dengan maintenance setelah launch?',
-    answer: 'Paket Bisnis include maintenance 3 bulan. Setelah itu, Anda bisa perpanjang maintenance contract atau hubungi kami sewaktu-waktu untuk update dan bug fix. Paket Custom punya opsi dedicated support.',
-  },
-  {
-    question: 'Apakah bisa integrasi dengan sistem yang sudah ada?',
-    answer: 'Ya, kami bisa integrasikan website dengan sistem existing seperti ERP, CRM, payment gateway, shipping, dan lainnya. Diskusikan kebutuhan integrasi saat konsultasi.',
-  },
+  { question: 'Berapa lama proses pembuatan website?', answer: 'Tergantung kompleksitas project. Landing page sederhana bisa selesai 1-2 minggu, website company profile 3-4 minggu, dan custom web app 6-12 minggu. Kami akan berikan timeline detail setelah konsultasi.' },
+  { question: 'Apakah saya bisa update konten website sendiri?', answer: 'Ya, untuk paket Bisnis ke atas kami sediakan CMS (Content Management System) yang mudah digunakan. Anda bisa update teks, gambar, dan konten lain tanpa coding. Kami juga berikan training singkat.' },
+  { question: 'Bagaimana dengan domain dan hosting?', answer: 'Kami bantu setup domain dan hosting. Untuk paket Basic dan Bisnis, biaya hosting 1 tahun pertama sudah termasuk. Domain dibeli atas nama Anda, sehingga Anda punya kontrol penuh.' },
+  { question: 'Apakah website mobile-friendly?', answer: 'Semua website yang kami buat responsive dan dioptimasi untuk mobile, tablet, dan desktop. Kami test di berbagai device dan browser sebelum launch.' },
+  { question: 'Bagaimana dengan maintenance setelah launch?', answer: 'Paket Bisnis include maintenance 3 bulan. Setelah itu, Anda bisa perpanjang maintenance contract atau hubungi kami sewaktu-waktu untuk update dan bug fix. Paket Custom punya opsi dedicated support.' },
+  { question: 'Apakah bisa integrasi dengan sistem yang sudah ada?', answer: 'Ya, kami bisa integrasikan website dengan sistem existing seperti ERP, CRM, payment gateway, shipping, dan lainnya. Diskusikan kebutuhan integrasi saat konsultasi.' },
 ];
 ---
 
 <section id="faq" class="container py-128 max-lg:py-96 max-md:py-64">
   <div class="grid grid-cols-12 gap-24 max-lg:grid-cols-1">
-    <div class="col-span-4 max-lg:col-span-1 max-lg:col-start-1">
-      <h2>FAQ</h2>
+    <div class="col-span-4 max-lg:col-span-1 lg:sticky lg:top-[96px] lg:self-start">
+      <p class="mb-16 text-[13px] font-medium uppercase tracking-[0.16em] text-primary-text">FAQ</p>
+      <h2 class="mb-24">Sebelum kamu bertanya.</h2>
+      <p class="mb-16 text-base text-text-muted">Belum ketemu jawabannya?</p>
+      <a href="https://wa.me/6289506027877" class="font-medium text-primary-text underline underline-offset-4">Tanya langsung di WhatsApp</a>
     </div>
-
-    <div class="col-span-8 max-lg:col-span-1 max-lg:col-start-1">
-      <Accordion client:load items={faqs} />
+    <div class="col-span-8 max-lg:col-span-1">
+      <Accordion client:visible items={faqs} />
     </div>
   </div>
 </section>
