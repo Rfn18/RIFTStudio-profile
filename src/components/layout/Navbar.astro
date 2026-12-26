@@ -1,0 +1,56 @@
+---
+import ThemeToggle from '../interactive/ThemeToggle';
+import MobileMenu from '../interactive/MobileMenu';
+
+const navLinks = [
+  { label: 'Layanan', href: '#layanan' },
+  { label: 'Portfolio', href: '#portfolio' },
+  { label: 'Proses', href: '#proses' },
+  { label: 'Harga', href: '#harga' },
+  { label: 'FAQ', href: '#faq' },
+];
+---
+
+<header class="fixed inset-x-0 top-16 z-50 px-20 md:px-32 lg:px-48">
+  <nav
+    aria-label="Navigasi utama"
+    class="relative isolate mx-auto flex h-64 max-w-container items-center justify-between px-24 pr-8 lg:grid lg:grid-cols-[1fr_auto_1fr]"
+  >
+    <div aria-hidden="true" class="absolute inset-0 -z-10">
+      <div class="glass h-full w-full rounded-full"></div>
+    </div>
+
+    <a href="/" class="flex h-48 items-center justify-self-start" aria-label="Rift Studio Home">
+      <img src="/logo/logo-blue.svg" alt="" class="h-24 w-auto dark:hidden" />
+      <img src="/logo/logo-white.svg" alt="" class="h-24 w-auto hidden dark:block" />
+    </a>
+
+    <ul class="hidden items-center gap-4 lg:flex">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="flex h-40 items-center rounded-full px-16 text-[15px] font-medium opacity-75 transition hover:bg-primary/10 hover:opacity-100 focus-visible:opacity-100"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="flex items-center gap-8 justify-self-end">
+      <ThemeToggle client:load />
+
+      <a
+        href="https://wa.me/6289506027877"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden h-48 items-center whitespace-nowrap rounded-button bg-primary px-24 text-[15px] font-semibold text-white transition hover:bg-primary-hover active:scale-97 sm:flex"
+      >
+        Konsultasi Gratis
+      </a>
+
+      <MobileMenu client:load />
+    </div>
+  </nav>
+</header>

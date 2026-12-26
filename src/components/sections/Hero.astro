@@ -1,0 +1,67 @@
+---
+import BeforeAfterSlider from '../interactive/BeforeAfterSlider';
+---
+
+<section id="hero" class="container pt-128 pb-96 md:pt-96 md:pb-64">
+  <div class="grid grid-cols-12 gap-24 md:grid-cols-1 mb-64 md:mb-40">
+    <div class="col-span-12">
+      <h1 class="mb-24">
+        Pelanggan sudah cari usahamu. <span class="text-primary-text">Apa yang mereka temukan?</span>
+      </h1>
+    </div>
+    
+    <div class="col-span-5 md:col-span-1">
+      <p class="text-base">
+        Rift Studio bikin website yang membuat usahamu terlihat meyakinkan sejak pertama dibuka.
+      </p>
+    </div>
+
+    <div class="col-span-4 col-start-9 md:col-span-1 flex gap-16 md:flex-col">
+      <a 
+        href="https://wa.me/6289506027877"
+        class="inline-flex items-center justify-center h-48 px-24 rounded-button font-medium text-[15px] bg-primary hover:bg-primary-hover text-white transition-all active:scale-97"
+      >
+        Konsultasi Gratis
+      </a>
+      <a 
+        href="#portfolio"
+        class="glass inline-flex items-center justify-center h-48 px-24 rounded-button font-medium text-[15px] transition-all active:scale-97 hover:scale-105"
+      >
+        Lihat Portfolio
+      </a>
+    </div>
+  </div>
+
+  <div class="relative">
+    <BeforeAfterSlider
+      client:load
+      beforeImage="/projects/screenshot.png"
+      afterImage="/projects/screenshot.png"
+      beforeAlt="Sebelum: Profil social media Kopi Senja yang berantakan, pertanyaan harga tidak terjawab, tidak ada menu atau alamat"
+      afterAlt="Sesudah: Website Kopi Senja yang profesional dengan fotografi, menu, harga, jam operasional, lokasi, dan tombol pesan"
+    />
+  </div>
+</section>
+
+<style>
+  #hero {
+    animation: hero-enter 500ms ease-out;
+  }
+
+  @keyframes hero-enter {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #hero {
+      animation: none;
+    }
+  }
+</style>

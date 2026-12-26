@@ -1,0 +1,33 @@
+---
+const services = [
+  {
+    title: 'Company Profile',
+    description: 'Website profesional yang memperkenalkan bisnis Anda dengan kredibel. Cocok untuk perusahaan, agency, dan usaha yang ingin membangun kepercayaan.',
+  },
+  {
+    title: 'Toko Online',
+    description: 'Platform e-commerce yang memudahkan pelanggan berbelanja. Katalog produk, keranjang belanja, payment gateway, dan dashboard admin lengkap.',
+  },
+  {
+    title: 'Sistem & Aplikasi Custom',
+    description: 'Solusi software yang dibuat khusus sesuai kebutuhan bisnis Anda. Dari automasi internal hingga aplikasi customer-facing.',
+  },
+];
+---
+
+<section id="layanan" class="container py-128 md:py-96 sm:py-64">
+  <div class="grid grid-cols-12 gap-24 md:grid-cols-1">
+    <div class="col-span-4 md:col-span-1 md:sticky md:top-[96px] md:self-start">
+      <h2>Layanan</h2>
+    </div>
+
+    <div class="col-span-8 md:col-span-1 space-y-0">
+      {services.map((service, index) => (
+        <div class="border-t border-border py-32 first:border-t-0">
+          <h3 class="mb-12">{service.title}</h3>
+          <p class="text-text-muted text-base">{service.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

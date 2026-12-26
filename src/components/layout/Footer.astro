@@ -1,0 +1,79 @@
+---
+const footerNav = [
+  { label: 'Layanan', href: '#layanan' },
+  { label: 'Portfolio', href: '#portfolio' },
+  { label: 'Proses', href: '#proses' },
+  { label: 'Harga', href: '#harga' },
+  { label: 'FAQ', href: '#faq' },
+];
+
+const contacts = [
+  { label: 'WhatsApp', href: 'https://wa.me/6289506027877' },
+  { label: 'Email', href: 'mailto:rinofaster89@gmail.com' },
+  { label: 'Instagram', href: 'https://instagram.com/fsterinouu/' },
+];
+---
+
+<footer class="border-t border-border">
+  <div class="container py-64">
+    <div class="grid grid-cols-12 gap-24 md:grid-cols-1">
+      <div class="col-span-5 md:col-span-1">
+        <a href="/" class="inline-block mb-24" aria-label="Rift Studio Home">
+          <img 
+            src="/logo/logo-blue.svg" 
+            alt="Rift Studio" 
+            class="h-24 w-auto dark:hidden"
+          />
+          <img 
+            src="/logo/logo-white.svg" 
+            alt="Rift Studio" 
+            class="h-24 w-auto hidden dark:block"
+          />
+        </a>
+        <p class="text-text-muted text-sm max-w-none">
+          Moving Forward, Staying Rooted.
+        </p>
+      </div>
+
+      <nav class="col-span-3 col-start-7 md:col-span-1">
+        <h3 class="text-sm font-semibold mb-16">Navigasi</h3>
+        <ul class="space-y-12">
+          {footerNav.map((link) => (
+            <li>
+              <a 
+                href={link.href}
+                class="text-sm text-text-muted hover:text-primary-text transition-colors"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="col-span-3 col-start-10 md:col-span-1">
+        <h3 class="text-sm font-semibold mb-16">Kontak</h3>
+        <ul class="space-y-12">
+          {contacts.map((contact) => (
+            <li>
+              <a 
+                href={contact.href}
+                class="text-sm text-text-muted hover:text-primary-text transition-colors"
+                target={contact.href.startsWith('http') ? '_blank' : undefined}
+                rel={contact.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              >
+                {contact.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-64 pt-24 border-t border-border">
+      <p class="text-sm text-text-muted">
+        © {new Date().getFullYear()} Rift Studio. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,103 @@
+---
+const plans = [
+  {
+    name: 'Basic',
+    description: 'Cocok untuk usaha kecil yang baru memulai online presence.',
+    price: '[harga]',
+    features: [
+      'Landing page 1-3 halaman',
+      'Responsive design',
+      'Form kontak',
+      'Integrasi WhatsApp',
+      'Hosting 1 tahun',
+      'Free SSL',
+    ],
+    cta: 'Mulai Basic',
+    href: 'https://wa.me/6289506027877?text=Halo,%20saya%20tertarik%20dengan%20paket%20Basic',
+    highlighted: false,
+  },
+  {
+    name: 'Bisnis',
+    description: 'Untuk bisnis yang ingin tampil profesional dan konversi lebih tinggi.',
+    price: '[harga]',
+    features: [
+      'Website hingga 7 halaman',
+      'Custom design',
+      'CMS untuk kelola konten',
+      'SEO optimization',
+      'Google Analytics',
+      'Maintenance 3 bulan',
+      'Hosting 1 tahun',
+    ],
+    cta: 'Pilih Bisnis',
+    href: 'https://wa.me/6289506027877?text=Halo,%20saya%20tertarik%20dengan%20paket%20Bisnis',
+    highlighted: true,
+  },
+  {
+    name: 'Custom',
+    description: 'Solusi khusus untuk kebutuhan kompleks dan skala besar.',
+    price: 'Hubungi kami',
+    features: [
+      'Unlimited halaman',
+      'Custom fitur & integrasi',
+      'E-commerce / Web app',
+      'Dashboard admin',
+      'API development',
+      'Dedicated support',
+      'SLA guarantee',
+    ],
+    cta: 'Konsultasi Custom',
+    href: 'https://wa.me/6289506027877?text=Halo,%20saya%20tertarik%20dengan%20paket%20Custom',
+    highlighted: false,
+  },
+];
+---
+
+<section id="harga" class="container py-128 md:py-96 sm:py-64">
+  <div class="mb-64 sm:mb-40">
+    <h2>Harga</h2>
+  </div>
+
+  <div class="grid grid-cols-3 md:grid-cols-1 rounded-panel overflow-hidden border border-border">
+    {plans.map((plan, index) => (
+      <div 
+        class:list={[
+          'p-32 sm:p-24',
+          { 'bg-primary/5': plan.highlighted },
+          { 'border-r border-border': index < plans.length - 1 },
+          'md:border-r-0 md:border-b md:last:border-b-0'
+        ]}
+      >
+        <h3 class="mb-8">{plan.name}</h3>
+        <p class="text-text-muted text-sm mb-24">{plan.description}</p>
+        
+        <div class="mb-32">
+          <div class="text-3xl font-bold">{plan.price}</div>
+        </div>
+
+        <ul class="space-y-12 mb-32">
+          {plan.features.map((feature) => (
+            <li class="flex items-start gap-8 text-sm">
+              <svg class="w-20 h-20 text-primary flex-shrink-0 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>{feature}</span>
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href={plan.href}
+          class:list={[
+            'block text-center h-48 rounded-button flex items-center justify-center font-medium transition-all text-[15px]',
+            plan.highlighted
+              ? 'bg-primary hover:bg-primary-hover text-white active:scale-97'
+              : 'glass hover:scale-105 active:scale-97'
+          ]}
+        >
+          {plan.cta}
+        </a>
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,72 @@
+---
+import { projects } from '../../data/projects';
+
+const featuredProjects = projects.filter(p => p.featured);
+const [firstProject, ...restProjects] = featuredProjects;
+---
+
+<section id="portfolio" class="container py-128 md:py-96 sm:py-64">
+  <div class="mb-64 sm:mb-40">
+    <h2>Portfolio</h2>
+  </div>
+
+  <div class="space-y-24">
+    {firstProject && (
+      <a 
+        href={`/portfolio/${firstProject.slug}`}
+        class="block group"
+      >
+        <div class="relative aspect-video overflow-hidden rounded-panel mb-16">
+          <img
+            src={firstProject.thumbnail}
+            alt={firstProject.title}
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
+          />
+        </div>
+        <div class="flex items-start justify-between gap-16 sm:flex-col">
+          <div>
+            <h3 class="mb-8">{firstProject.title}</h3>
+            <p class="text-text-muted text-sm">{firstProject.client} • {firstProject.category}</p>
+          </div>
+          <span class="text-sm text-text-muted">{firstProject.year}</span>
+        </div>
+      </a>
+    )}
+
+    <div class="grid grid-cols-2 gap-24 md:grid-cols-1">
+      {restProjects.slice(0, 2).map((project) => (
+        <a 
+          href={`/portfolio/${project.slug}`}
+          class="block group"
+        >
+          <div class="relative aspect-[4/3] overflow-hidden rounded-panel mb-16">
+            <img
+              src={project.thumbnail}
+              alt={project.title}
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
+            />
+          </div>
+          <div class="flex items-start justify-between gap-16 sm:flex-col">
+            <div>
+              <h3 class="mb-8">{project.title}</h3>
+              <p class="text-text-muted text-sm">{project.client} • {project.category}</p>
+            </div>
+            <span class="text-sm text-text-muted whitespace-nowrap">{project.year}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .group:hover img {
+    transform: scale(1.02);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .group:hover img {
+      transform: none;
+    }
+  }
+</style>

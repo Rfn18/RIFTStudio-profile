@@ -1,0 +1,39 @@
+---
+const reasons = [
+  {
+    title: 'Paham Konteks Lokal',
+    description: 'Kami tahu cara kerja bisnis Indonesia. Dari integrasi payment gateway lokal sampai strategi komunikasi yang sesuai budaya pasar Anda.',
+  },
+  {
+    title: 'Fokus ke Hasil Bisnis',
+    description: 'Website bukan cuma tampilan. Kami desain setiap elemen untuk mendorong aksi: inquiry, pembelian, atau konversi yang Anda targetkan.',
+  },
+  {
+    title: 'Teknologi yang Tepat',
+    description: 'Tidak ada solusi one-size-fits-all. Kami pilih stack teknologi berdasarkan skala, budget, dan kebutuhan jangka panjang bisnis Anda.',
+  },
+  {
+    title: 'Support Jangka Panjang',
+    description: 'Hubungan tidak berhenti setelah launch. Kami siap bantu maintenance, update fitur, dan scaling saat bisnis Anda berkembang.',
+  },
+];
+---
+
+<section id="kenapa" class="py-128 md:py-96 sm:py-64">
+  <div class="container">
+    <div class="grid grid-cols-12 gap-24 md:grid-cols-1">
+      <div class="col-span-4 md:col-span-1">
+        <h2>Kenapa Rift Studio</h2>
+      </div>
+
+      <div class="col-span-8 md:col-span-1 grid grid-cols-2 gap-32 sm:grid-cols-1">
+        {reasons.map((reason) => (
+          <div>
+            <h3 class="mb-12">{reason.title}</h3>
+            <p class="text-text-muted text-base">{reason.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

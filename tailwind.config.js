@@ -1,0 +1,75 @@
+export default {
+  content: ['./src/**/*.{astro,html,js,jsx,md,mdx,ts,tsx}'],
+  theme: {
+    colors: {
+      primary: {
+        DEFAULT: 'var(--primary)',
+        hover: 'var(--primary-hover)',
+        text: 'var(--primary-text)',
+      },
+      accent: 'var(--accent)',
+      background: 'var(--background)',
+      surface: 'var(--surface)',
+      text: {
+        DEFAULT: 'var(--text)',
+        muted: 'var(--text-muted)',
+      },
+      border: 'var(--border)',
+      white: '#FFFFFF',
+      black: '#000000',
+      transparent: 'transparent',
+      current: 'currentColor',
+    },
+    fontFamily: {
+      sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+    },
+    spacing: {
+      0: '0',
+      4: '4px',
+      8: '8px',
+      12: '12px',
+      16: '16px',
+      20: '20px',
+      24: '24px',
+      32: '32px',
+      40: '40px',
+      48: '48px',
+      64: '64px',
+      96: '96px',
+      128: '128px',
+    },
+    fontSize: {
+      xs: ['12px', { lineHeight: '1.5' }],
+      sm: ['14px', { lineHeight: '1.5' }],
+      base: ['17px', { lineHeight: '1.6' }],
+      lg: ['20px', { lineHeight: '1.4' }],
+      xl: ['24px', { lineHeight: '1.3' }],
+      '2xl': ['28px', { lineHeight: '1.2' }],
+      '3xl': ['32px', { lineHeight: '1.1' }],
+    },
+    borderRadius: {
+      none: '0',
+      sm: '8px',
+      DEFAULT: '12px',
+      input: '12px',
+      panel: '24px',
+      button: '9999px',
+      full: '9999px',
+    },
+    extend: {
+      maxWidth: {
+        container: '1200px',
+      },
+      gridTemplateColumns: {
+        12: 'repeat(12, 1fr)',
+        8: 'repeat(8, 1fr)',
+        4: 'repeat(4, 1fr)',
+      },
+      scale: {
+        97: '0.97',
+        102: '1.02',
+        105: '1.05',
+      },
+    },
+  },
+};

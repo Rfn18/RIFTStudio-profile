@@ -1,0 +1,42 @@
+---
+import Accordion from '../interactive/Accordion';
+
+const faqs = [
+  {
+    question: 'Berapa lama proses pembuatan website?',
+    answer: 'Tergantung kompleksitas project. Landing page sederhana bisa selesai 1-2 minggu, website company profile 3-4 minggu, dan custom web app 6-12 minggu. Kami akan berikan timeline detail setelah konsultasi.',
+  },
+  {
+    question: 'Apakah saya bisa update konten website sendiri?',
+    answer: 'Ya, untuk paket Bisnis ke atas kami sediakan CMS (Content Management System) yang mudah digunakan. Anda bisa update teks, gambar, dan konten lain tanpa coding. Kami juga berikan training singkat.',
+  },
+  {
+    question: 'Bagaimana dengan domain dan hosting?',
+    answer: 'Kami bantu setup domain dan hosting. Untuk paket Basic dan Bisnis, biaya hosting 1 tahun pertama sudah termasuk. Domain dibeli atas nama Anda, sehingga Anda punya kontrol penuh.',
+  },
+  {
+    question: 'Apakah website mobile-friendly?',
+    answer: 'Semua website yang kami buat responsive dan dioptimasi untuk mobile, tablet, dan desktop. Kami test di berbagai device dan browser sebelum launch.',
+  },
+  {
+    question: 'Bagaimana dengan maintenance setelah launch?',
+    answer: 'Paket Bisnis include maintenance 3 bulan. Setelah itu, Anda bisa perpanjang maintenance contract atau hubungi kami sewaktu-waktu untuk update dan bug fix. Paket Custom punya opsi dedicated support.',
+  },
+  {
+    question: 'Apakah bisa integrasi dengan sistem yang sudah ada?',
+    answer: 'Ya, kami bisa integrasikan website dengan sistem existing seperti ERP, CRM, payment gateway, shipping, dan lainnya. Diskusikan kebutuhan integrasi saat konsultasi.',
+  },
+];
+---
+
+<section id="faq" class="container py-128 md:py-96 sm:py-64">
+  <div class="grid grid-cols-12 gap-24 md:grid-cols-1">
+    <div class="col-span-4 md:col-span-1">
+      <h2>FAQ</h2>
+    </div>
+
+    <div class="col-span-8 md:col-span-1">
+      <Accordion client:load items={faqs} />
+    </div>
+  </div>
+</section>

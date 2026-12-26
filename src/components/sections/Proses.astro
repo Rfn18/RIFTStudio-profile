@@ -1,0 +1,48 @@
+---
+const steps = [
+  {
+    number: '01',
+    title: 'Konsultasi',
+    description: 'Kami dengar kebutuhan bisnis Anda, pahami target pasar, dan diskusikan solusi yang paling tepat.',
+  },
+  {
+    number: '02',
+    title: 'Desain',
+    description: 'Mockup dan prototype interaktif untuk memastikan tampilan dan flow sesuai ekspektasi sebelum development.',
+  },
+  {
+    number: '03',
+    title: 'Development',
+    description: 'Kami bangun website atau aplikasi dengan teknologi modern, clean code, dan best practices.',
+  },
+  {
+    number: '04',
+    title: 'Revisi',
+    description: 'Kami review bersama, terima feedback, dan lakukan penyesuaian sampai Anda puas dengan hasilnya.',
+  },
+  {
+    number: '05',
+    title: 'Launch',
+    description: 'Deploy ke server, setup domain, dan pastikan semua berjalan lancar. Anda siap menerima pelanggan.',
+  },
+];
+---
+
+<section id="proses" class="container py-128 md:py-96 sm:py-64">
+  <div class="mb-64 sm:mb-40">
+    <h2>Proses</h2>
+  </div>
+
+  <div class="grid grid-cols-5 gap-24 md:grid-cols-2 sm:grid-cols-1">
+    {steps.map((step) => (
+      <div class="relative">
+        <div class="absolute top-0 left-0 right-0 h-px bg-border" />
+        <div class="pt-24">
+          <div class="text-xs text-text-muted mb-12">{step.number}</div>
+          <h3 class="mb-12">{step.title}</h3>
+          <p class="text-text-muted text-sm">{step.description}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
