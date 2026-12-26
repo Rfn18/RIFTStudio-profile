@@ -51,7 +51,7 @@ export default function BeforeAfterSlider({
 
   return (
     <div
-      className="relative w-full aspect-video overflow-hidden rounded-panel bg-surface cursor-ew-resize select-none touch-pan-y"
+      className="relative w-full aspect-video overflow-hidden rounded-panel border border-border bg-surface cursor-ew-resize select-none touch-pan-y"
       role="slider"
       tabIndex={0}
       aria-label={`Perbandingan. ${beforeAlt}. ${afterAlt}`}

@@ -10,8 +10,8 @@ const featured = projects.filter((p) => p.featured).slice(0, 3);
       <p class="mb-16 text-[13px] font-medium uppercase tracking-[0.16em] text-primary-text">Portfolio</p>
       <h2>Lihat hasilnya, bukan cuma janji.</h2>
     </div>
-    <a href="https://wa.me/6289506027877" class="inline-flex h-48 items-center rounded-button bg-primary px-24 text-[15px] font-medium text-white hover:bg-primary-hover">
-      Mulai proyekmu →
+    <a href="/portfolio" class="btn-glass btn-primary inline-flex h-48 items-center px-24 text-[15px] font-medium">
+      Lihat Semua →
     </a>
   </div>
 
@@ -33,7 +33,7 @@ const featured = projects.filter((p) => p.featured).slice(0, 3);
             <h3 class="mb-8 transition-colors group-hover:text-primary-text">{project.title}</h3>
             <p class="text-sm text-text-muted">{project.client} • {project.year}</p>
           </div>
-          <span class="flex h-48 w-48 shrink-0 items-center justify-center rounded-full border border-border transition group-hover:bg-primary group-hover:text-white" aria-hidden="true">↗</span>
+          <span class="btn-glass btn-secondary flex h-48 w-48 shrink-0 items-center justify-center !p-0 transition group-hover:!bg-primary group-hover:!text-white" aria-hidden="true">↗</span>
         </div>
       </a>
     ))}

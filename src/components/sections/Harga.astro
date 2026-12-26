@@ -1,24 +1,31 @@
 ---
 const wa = (name: string) =>
-  `https://wa.me/6289506027877?text=${encodeURIComponent(`Halo, saya tertarik dengan paket ${name}`)}`;
+  `https://wa.me/6289506027877?text=${encodeURIComponent(`Halo, saya tertarik dengan ${name}`)}`;
 
 const plans = [
   {
-    name: 'Basic', description: 'Cocok untuk usaha kecil yang baru memulai online presence.',
-    price: '[harga]', cta: 'Mulai Basic', highlighted: false,
-    features: ['Landing page 1-3 halaman', 'Responsive design', 'Form kontak', 'Integrasi WhatsApp', 'Hosting 1 tahun', 'Free SSL'],
+    slug: 'basic', name: 'Basic', description: 'Untuk usaha kecil yang baru mulai online.', example: 'Landing page UMKM',
+    price: 'Rp287.000', originalPrice: 'Rp540.000', saving: 'Hemat Rp241.000', cta: 'Mulai Basic', highlighted: false,
+    features: ['Website 1-3 halaman', 'Tampilan responsif di HP dan desktop', 'Terhubung ke WhatsApp bisnis', 'Gratis SSL'],
   },
   {
-    name: 'Bisnis', description: 'Untuk bisnis yang ingin tampil profesional dan konversi lebih tinggi.',
-    price: '[harga]', cta: 'Pilih Bisnis', highlighted: true,
-    features: ['Website hingga 7 halaman', 'Custom design', 'CMS untuk kelola konten', 'SEO optimization', 'Google Analytics', 'Maintenance 3 bulan', 'Hosting 1 tahun'],
+    slug: 'bisnis', name: 'Bisnis', description: 'Untuk bisnis yang ingin tampil lebih profesional.', example: 'Company profile',
+    price: 'Rp1.877.000', originalPrice: 'Rp3.000.000', saving: 'Hemat Rp1.200.000', cta: 'Pilih Bisnis', highlighted: true,
+    features: ['Website hingga 7 halaman', 'Desain custom sesuai brand', 'Optimasi SEO dasar', 'Integrasi Google Analytics'],
   },
   {
-    name: 'Custom', description: 'Solusi khusus untuk kebutuhan kompleks dan skala besar.',
-    price: 'Hubungi kami', cta: 'Konsultasi Custom', highlighted: false,
-    features: ['Unlimited halaman', 'Custom fitur & integrasi', 'E-commerce / Web app', 'Dashboard admin', 'API development', 'Dedicated support', 'SLA guarantee'],
+    slug: 'web-app', name: 'Web App', description: 'Aplikasi web dengan akun dan dashboard.', example: 'Manajemen stok',
+    price: 'Rp2.987.000', originalPrice: 'Rp4.500.000', saving: 'Hemat Rp1.513.000', cta: 'Pilih Web App', highlighted: false,
+    features: ['Login dan registrasi', 'Dashboard admin', 'Dashboard user', 'Pengelolaan data'],
+  },
+  {
+    slug: 'custom', name: 'Custom', description: 'Sistem khusus sesuai alur kerja bisnismu.', example: 'Face recognition',
+    price: 'Hubungi kami', originalPrice: null, saving: null, cta: 'Konsultasi', highlighted: false,
+    features: ['Fitur sesuai kebutuhan bisnis', 'Integrasi API', 'Integrasi sistem yang sudah ada', 'Alur kerja khusus'],
   },
 ];
+
+const included = ['Guide book penggunaan', 'Maintenance 3 bulan', 'Gratis 2 fitur tambahan setelah aplikasi jadi'];
 ---
 
 <section id="harga" class="container py-128 max-lg:py-96 max-md:py-64">
@@ -27,20 +34,40 @@ const plans = [
     <h2 class="max-w-[20ch] text-balance">Pilih sesuai tahap bisnismu.</h2>
   </div>
 
-  <div class="grid grid-cols-3 items-stretch gap-24 max-lg:grid-cols-1">
+  <div class="grid grid-cols-4 gap-16 max-xl:grid-cols-2 max-md:grid-cols-1">
     {plans.map((plan) => (
-      <article class:list={['flex flex-col rounded-panel border p-32 max-md:p-24', plan.highlighted ? 'border-primary bg-primary text-white' : 'border-border']}>
-        <div class="mb-12 flex items-center justify-between gap-12">
-          <h3>{plan.name}</h3>
-          {plan.highlighted && <span class="rounded-full bg-white px-12 py-[4px] text-[12px] font-medium text-black">Rekomendasi</span>}
-        </div>
-        <p class:list={['mb-32 text-sm', !plan.highlighted && 'text-text-muted']}>{plan.description}</p>
-        <p class="mb-32 border-b border-current pb-32 text-[36px] font-bold leading-none">{plan.price}</p>
+      <article class:list={['row-span-4 grid grid-rows-subgrid gap-y-0 rounded-panel border p-24', plan.highlighted ? 'border-primary bg-primary text-white' : 'border-border bg-surface']}>
+        <header class="pb-24">
+          <div class="mb-12 flex min-h-[28px] items-center justify-between gap-8">
+            <h3>{plan.name}</h3>
+            {plan.highlighted && <span class="rounded-full bg-white px-12 py-[4px] text-[12px] font-semibold text-primary">Rekomendasi</span>}
+          </div>
+          <p class:list={['min-h-[40px] text-sm', !plan.highlighted && 'text-text-muted']}>{plan.description}</p>
+          <a href={`/portfolio?paket=${plan.slug}`} class:list={['mt-16 flex items-center justify-between gap-8 rounded-button border px-12 py-8 text-[13px] font-medium', plan.highlighted ? 'border-white/25' : 'border-border hover:border-primary']}>
+            <span class="truncate">Contoh: {plan.example}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </header>
 
-        <ul class="mb-40 flex flex-col gap-12">
+        <div class:list={['border-t py-24', plan.highlighted ? 'border-white/25' : 'border-border']}>
+          <p class="mb-8 flex h-[24px] items-center text-[14px]">
+            {plan.originalPrice ? (
+              <>
+                <span class="sr-only">Harga normal</span>
+                <s class="opacity-75">{plan.originalPrice}</s>
+              </>
+            ) : (
+              <span class="opacity-75">Sesuai kebutuhan</span>
+            )}
+          </p>
+          <p class="text-[32px] font-bold leading-none tracking-[-0.03em]">{plan.price}</p>
+          <p class:list={['mt-12 min-h-[20px] text-[13px] font-semibold', !plan.highlighted && 'text-primary-text']}>{plan.saving}</p>
+        </div>
+
+        <ul class:list={['flex flex-col gap-12 border-t py-24', plan.highlighted ? 'border-white/25' : 'border-border']}>
           {plan.features.map((feature) => (
             <li class="flex items-start gap-12 text-sm">
-              <svg class:list={['mt-[2px] h-[16px] w-[16px] shrink-0', !plan.highlighted && 'text-primary-text']} fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true">
+              <svg class:list={['mt-[3px] h-[16px] w-[16px] shrink-0', !plan.highlighted && 'text-primary-text']} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 13l4 4L19 7" />
               </svg>
               <span>{feature}</span>
@@ -48,10 +75,20 @@ const plans = [
           ))}
         </ul>
 
-        <a href={wa(plan.name)} class:list={['mt-auto flex h-48 items-center justify-center rounded-button text-[15px] font-medium transition active:scale-97', plan.highlighted ? 'bg-white text-black' : 'border border-current hover:text-primary-text']}>
-          {plan.cta} →
+        <a href={wa(`paket ${plan.name}`)} target="_blank" rel="noopener noreferrer"
+          class:list={['btn-glass flex h-48 items-center justify-center self-end text-[15px] font-semibold', plan.highlighted ? '!bg-white !text-primary' : 'btn-secondary']}>
+          {plan.cta}
         </a>
       </article>
     ))}
+  </div>
+
+  <div class="mt-16 flex items-center justify-between gap-24 rounded-panel border border-border p-24 max-lg:flex-col max-lg:items-start">
+    <p class="text-[15px] font-semibold">Semua paket termasuk</p>
+    <ul class="flex flex-wrap gap-x-32 gap-y-12 max-md:flex-col">
+      {included.map((item) => (
+        <li class="flex items-center gap-8 text-sm"><span class="text-primary-text" aria-hidden="true">✓</span>{item}</li>
+      ))}
+    </ul>
   </div>
 </section>

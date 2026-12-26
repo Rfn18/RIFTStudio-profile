@@ -30,7 +30,7 @@ export default function ThemeToggle() {
   if (!mounted) {
     return (
       <button
-        className="glass w-40 h-40 rounded-button flex items-center justify-center"
+        className="btn-glass btn-icon"
         aria-label="Toggle theme"
       >
         <Sun className="w-20 h-20" />
@@ -41,7 +41,7 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="glass w-40 h-40 rounded-button flex items-center justify-center transition-transform active:scale-97 hover:scale-105"
+      className="btn-glass btn-icon"
       aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
     >
       {theme === 'light' ? (

@@ -28,16 +28,16 @@ const masalah = [
     </p>
 
     <div class="mb-64 flex gap-16 max-lg:mb-40 max-lg:flex-col">
-      <a href="https://wa.me/6289506027877" class="inline-flex items-center justify-center gap-8 h-48 px-24 rounded-button font-medium text-[15px] bg-primary hover:bg-primary-hover text-white transition active:scale-97">
+      <a href="https://wa.me/6289506027877" class="btn-glass btn-primary inline-flex items-center justify-center gap-8 h-48 px-24 font-medium text-[15px]">
         Konsultasi Gratis <span aria-hidden="true">→</span>
       </a>
-      <a href="#portfolio" class="inline-flex items-center justify-center h-48 px-24 rounded-button border border-current font-medium text-[15px] transition hover:text-primary-text active:scale-97">
+      <a href="#portfolio" class="btn-glass btn-secondary inline-flex items-center justify-center h-48 px-24 font-medium text-[15px]">
         Lihat Portfolio
       </a>
     </div>
 
     <!-- Kolom pencarian: memvisualkan hook "pelanggan sudah cari usahamu" -->
-    <div class="search mb-16 w-full" aria-hidden="true">
+   <div class="search mb-16 w-full rounded-panel border border-border" aria-hidden="true">
       <svg class="mr-4" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" />
       </svg>
@@ -47,15 +47,15 @@ const masalah = [
 
     <BeforeAfterSlider
       client:load
-      beforeImage="/projects/after.webp"
-      afterImage="/projects/before.webp"
+      beforeImage="/projects/after.png"
+      afterImage="/projects/before.png"
       beforeAlt="Sebelum: website lama Angkasa Jaya Sewa Mobil dengan banner besar dan teks kecil"
       afterAlt="Sesudah: redesain website Angkasa Jaya dengan foto mobil, headline jelas, dan tombol pilih armada"
     />
 
     <ul class="mt-32 grid grid-cols-3 gap-24 max-lg:grid-cols-1">
       {masalah.map((item) => (
-        <li class="border-t border-current pt-16">
+        <li class="border-t border-current/50 pt-16">
           <s class="block text-[14px] opacity-70">{item.sebelum}</s>
           <strong class="mt-8 block text-[17px]">{item.sesudah}</strong>
         </li>
@@ -82,8 +82,6 @@ const masalah = [
     gap: 4px;
     box-sizing: border-box;
     padding: 14px 20px;
-    border: 1px solid currentColor;
-    border-radius: 999px;
   }
 
   .query {

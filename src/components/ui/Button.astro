@@ -15,9 +15,9 @@ const { variant = 'primary', href, class: className, target, rel } = Astro.props
   target={target}
   rel={rel}
   class:list={[
-    'inline-flex items-center justify-center h-48 px-24 rounded-button font-medium text-[15px] transition-all whitespace-nowrap',
-    variant === 'primary' && 'bg-primary hover:bg-primary-hover text-white active:scale-97',
-    variant === 'secondary' && 'glass hover:scale-105 active:scale-97',
+    'btn-glass inline-flex items-center justify-center h-48 px-24 font-medium text-[15px] whitespace-nowrap',
+    variant === 'primary' && 'btn-primary',
+    variant === 'secondary' && 'btn-secondary',
     className
   ]}
 >

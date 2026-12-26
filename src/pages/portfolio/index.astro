@@ -1,0 +1,90 @@
+---
+import { projects } from '../../data/projects';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/layout/Navbar.astro';
+import Footer from '../../components/layout/Footer.astro';
+import WhatsAppButton from '../../components/ui/WhatsAppButton.astro';
+
+const filters = [
+  { slug: '', label: 'Semua' },
+  { slug: 'basic', label: 'Basic' },
+  { slug: 'bisnis', label: 'Bisnis' },
+  { slug: 'web-app', label: 'Web App' },
+  { slug: 'custom', label: 'Custom' },
+];
+---
+
+<BaseLayout title="Portfolio | Rift Studio">
+  <Navbar />
+
+  <main class="pt-64">
+    <section class="container py-64 max-md:py-48">
+      <header class="mb-40 flex items-end justify-between gap-24 border-b border-border pb-32 max-md:flex-col-reverse max-md:items-start">
+        <div>
+          <p class="mb-16 text-[13px] font-medium uppercase tracking-[0.16em] text-primary-text">Portfolio</p>
+          <h1 class="text-balance">Contoh project per paket.</h1>
+        </div>
+        <a id="kembali" href="/#harga" class="btn-glass btn-primary inline-flex h-48 shrink-0 items-center gap-8 whitespace-nowrap px-24 text-[15px] font-semibold max-md:self-end">
+          <span aria-hidden="true">←</span> Kembali
+        </a>
+      </header>
+
+      <nav aria-label="Filter paket" class="mb-40 flex flex-wrap gap-8">
+        {filters.map((f) => (
+          <a href={f.slug ? `/portfolio?paket=${f.slug}` : '/portfolio'} data-filter={f.slug}
+            class="btn-glass btn-secondary inline-flex h-40 items-center px-24 text-[14px] font-semibold aria-[current=page]:!bg-primary aria-[current=page]:!text-white">
+            {f.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="grid grid-cols-3 gap-x-24 gap-y-40 max-lg:grid-cols-2 max-md:grid-cols-1">
+        {projects.map((project) => (
+          <a href={`/portfolio/${project.slug}`} data-paket={project.paket ?? ''} class="group flex flex-col">
+            <div class="mb-16 aspect-[4/3] overflow-hidden rounded-panel border border-border bg-surface">
+              <img src={project.thumbnail} alt={project.title} loading="lazy" decoding="async"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transform-none" />
+            </div>
+            <h2 class="mb-8 text-[20px] leading-[1.3] group-hover:text-primary-text">{project.title}</h2>
+            <p class="text-sm text-text-muted">{project.category} • {project.year}</p>
+          </a>
+        ))}
+      </div>
+
+      <p id="kosong" hidden class="rounded-panel border border-border p-40 text-center">
+        Contoh untuk paket ini sedang disiapkan.
+        <a href="https://wa.me/6289506027877" class="font-semibold text-primary-text underline">Minta contoh lewat WhatsApp</a>
+      </p>
+    </section>
+  </main>
+
+  <Footer />
+  <WhatsAppButton />
+</BaseLayout>
+
+<style>
+  /* class "flex" tidak boleh mengalahkan atribut hidden */
+  [data-paket][hidden] { display: none; }
+</style>
+
+<script>
+  const paket = new URLSearchParams(location.search).get('paket') ?? '';
+  let shown = 0;
+
+  document.querySelectorAll<HTMLElement>('[data-filter]').forEach((link) => {
+    if (link.dataset.filter === paket) link.setAttribute('aria-current', 'page');
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-paket]').forEach((card) => {
+    card.hidden = paket !== '' && card.dataset.paket !== paket;
+    if (!card.hidden) shown++;
+  });
+  document.getElementById('kosong')!.hidden = shown > 0;
+
+  document.getElementById('kembali')?.addEventListener('click', (e) => {
+    if (document.referrer.startsWith(location.origin) && history.length > 1) {
+      e.preventDefault();
+      history.back();
+    }
+  });
+</script>

@@ -190,6 +190,11 @@
     border: none;
   }
 
+  .btn-glass:hover {
+    transform: scale(1.03);
+    cursor: pointer;
+  }
+
   .btn-glass:active {
     transform: scale(0.97);
   }
