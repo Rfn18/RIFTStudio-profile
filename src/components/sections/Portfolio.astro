@@ -5,8 +5,8 @@ const featuredProjects = projects.filter(p => p.featured);
 const [firstProject, ...restProjects] = featuredProjects;
 ---
 
-<section id="portfolio" class="container py-128 md:py-96 sm:py-64">
-  <div class="mb-64 sm:mb-40">
+<section id="portfolio" class="container py-128 max-lg:py-96 max-md:py-64">
+  <div class="mb-64 max-md:mb-40">
     <h2>Portfolio</h2>
   </div>
 
@@ -23,7 +23,7 @@ const [firstProject, ...restProjects] = featuredProjects;
             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
           />
         </div>
-        <div class="flex items-start justify-between gap-16 sm:flex-col">
+        <div class="flex items-start justify-between gap-16 max-md:flex-col">
           <div>
             <h3 class="mb-8">{firstProject.title}</h3>
             <p class="text-text-muted text-sm">{firstProject.client} • {firstProject.category}</p>
@@ -33,7 +33,7 @@ const [firstProject, ...restProjects] = featuredProjects;
       </a>
     )}
 
-    <div class="grid grid-cols-2 gap-24 md:grid-cols-1">
+    <div class="grid grid-cols-2 gap-24 max-lg:grid-cols-1">
       {restProjects.slice(0, 2).map((project) => (
         <a 
           href={`/portfolio/${project.slug}`}
@@ -46,7 +46,7 @@ const [firstProject, ...restProjects] = featuredProjects;
               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
             />
           </div>
-          <div class="flex items-start justify-between gap-16 sm:flex-col">
+          <div class="flex items-start justify-between gap-16 max-md:flex-col">
             <div>
               <h3 class="mb-8">{project.title}</h3>
               <p class="text-text-muted text-sm">{project.client} • {project.category}</p>
