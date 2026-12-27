@@ -11,7 +11,7 @@ const navLinks = [
 ];
 ---
 
-<header class="fixed inset-x-0 top-16 z-50 px-20 md:px-32 lg:px-48 ">
+<header id="site-header" class="group fixed inset-x-0 top-0 z-50 px-8 md:px-16 lg:px-24 transition-[top,padding] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] data-[floating]:top-16 data-[floating]:px-20 md:data-[floating]:px-32 lg:data-[floating]:px-48">
   <svg aria-hidden="true" width="0" height="0" class="absolute">
     <filter id="liquid-lens" x="0" y="0" width="100%" height="100%" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
       <feImage id="liquid-map" x="0" y="0" preserveAspectRatio="none" result="map" />
@@ -19,9 +19,9 @@ const navLinks = [
     </filter>
   </svg>
 
-  <nav aria-label="Navigasi utama" class="relative isolate mx-auto flex h-64 max-w-container items-center justify-between px-24 pr-8 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+  <nav aria-label="Navigasi utama" class="relative isolate mx-auto flex h-[80px] max-w-container items-center justify-between px-24 pr-8 transition-[height] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[floating]:h-64 lg:grid lg:grid-cols-[1fr_auto_1fr]">
     <div aria-hidden="true" class="absolute inset-0 -z-10">
-      <div class="liquid-glass h-full w-full rounded-full"></div>
+     <div class="liquid-glass h-full w-full rounded-full opacity-0 scale-x-[1.04] scale-y-[1.15] transition-[opacity,scale,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[floating]:opacity-100 group-data-[floating]:scale-x-100 group-data-[floating]:scale-y-100"></div>
     </div>
 
     <a href="/" class="flex h-48 items-center justify-self-start" aria-label="Rift Studio Home">
@@ -130,6 +130,10 @@ const navLinks = [
 </style>
 
 <script>
+  const header = document.getElementById('site-header');
+  const toggleFloating = () => header?.toggleAttribute('data-floating', window.scrollY > 10);
+  window.addEventListener('scroll', toggleFloating, { passive: true });
+  toggleFloating();
   // tandai menu sesuai section yang sedang dilihat
   const links = document.querySelectorAll<HTMLAnchorElement>('a[data-nav]');
   const observer = new IntersectionObserver(
@@ -189,6 +193,10 @@ const navLinks = [
       glass.classList.add('lens');
     };
 
-    new ResizeObserver(drawMap).observe(glass);
+    let timer: number;
+    new ResizeObserver(() => {
+      clearTimeout(timer);
+      timer = window.setTimeout(drawMap, 150);
+    }).observe(glass);
   }
 </script>

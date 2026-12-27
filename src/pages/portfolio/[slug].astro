@@ -42,8 +42,14 @@ const body = 'col-span-8 max-md:col-span-1';
         ))}
       </dl>
 
-      <img src={project.thumbnail} alt={project.title} class="mb-96 aspect-video w-full rounded-panel border border-border object-cover max-md:mb-64" />
+      {project.demo && (
+        <a href={project.demo} target="_blank" rel="noopener noreferrer"
+          class="btn-glass btn-primary mb-40 inline-flex h-48 items-center justify-center px-32 font-medium max-md:flex max-md:w-full">
+          Lihat Live Demo ↗<span class="sr-only"> (membuka tab baru)</span>
+        </a>
+      )}
 
+      <img src={project.thumbnail} alt={project.title} class="mb-96 aspect-video w-full rounded-panel border border-border object-cover max-md:mb-64" />
       {story.map(([title, text], i) => (
         <section class={row}>
           <h2 class={`${side} text-[20px] font-semibold`}>
