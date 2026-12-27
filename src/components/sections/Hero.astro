@@ -1,109 +1,150 @@
 ---
 import BeforeAfterSlider from '../interactive/BeforeAfterSlider';
-
-const masalah = [
-  { sebelum: 'Banner ramai, pesan utama tenggelam', sesudah: 'Headline jelas sejak layar pertama' },
-  { sebelum: 'Menu tersembunyi di balik ikon', sesudah: 'Armada, layanan, dan lokasi langsung terlihat' },
-  { sebelum: 'Tombol chat kecil di pojok', sesudah: 'Tombol konsultasi jelas di bagian utama' },
-];
 ---
 
 <section id="hero" class="relative isolate overflow-hidden">
-  <div class="hero-grid" aria-hidden="true"></div>
-
-  <div class="container pt-128 pb-96 max-lg:pt-96 max-lg:pb-64">
-    <p class="mb-24 flex items-center gap-8 text-[13px] font-medium uppercase tracking-[0.16em]">
-      <span class="h-8 w-8 bg-primary" aria-hidden="true"></span>
-      Website untuk usaha lokal
-    </p>
-
-    <h1 class="mb-40 text-[clamp(40px,5.5vw,72px)] leading-[1.02] tracking-[-0.03em] text-balance">
-      Pelanggan sudah cari usahamu.
-      <span class="block text-primary-text">Apa yang mereka temukan?</span>
-    </h1>
-
-    <p class="mb-32 max-w-[52ch] text-[18px] leading-[1.6]">
-      Kalau yang muncul cuma profil berantakan, mereka pindah ke sebelah.
-      Rift Studio bikin website yang membuat usahamu meyakinkan sejak pertama dibuka.
-    </p>
-
-    <div class="mb-64 flex gap-16 max-lg:mb-40 max-lg:flex-col">
-      <a href="https://wa.me/6289506027877" class="btn-glass btn-primary inline-flex items-center justify-center gap-8 h-48 px-24 font-medium text-[15px]">
-        Konsultasi Gratis <span aria-hidden="true">→</span>
+  <div class="bg-pattern" aria-hidden="true"></div>
+  <div class="container relative pt-128 pb-96 text-center max-lg:pt-96 max-lg:pb-64">
+    <!-- floating element diposisikan terhadap blok teks, bukan tepi layar -->
+    <div class="relative mx-auto max-w-[1200px]">
+      <!-- kiri: lingkaran teks berputar -->
+      <a href="#portfolio" class="floater orbit absolute left-[8px] top-[176px] hidden h-[128px] w-[128px] rounded-full xl:block" aria-label="Lihat portfolio" data-depth="14">
+        <svg viewBox="0 0 120 120" class="spin h-full w-full" aria-hidden="true">
+          <path id="ring" d="M60 60m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0" fill="none" />
+          <text fill="currentColor" font-size="11" font-weight="600">
+            <textPath href="#ring" textLength="298" lengthAdjust="spacing">Lihat karya kami • Rift Studio •</textPath>
+          </text>
+        </svg>
+        <span class="play absolute left-1/2 top-1/2 flex h-[56px] w-[56px] items-center justify-center rounded-full" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+        </span>
       </a>
-      <a href="#portfolio" class="btn-glass btn-secondary inline-flex items-center justify-center h-48 px-24 font-medium text-[15px]">
-        Lihat Portfolio
+
+      <!-- kanan: tumpukan project -->
+      <a href="/portfolio" class="floater stack absolute right-[16px] top-[24px] hidden rounded-full xl:block" aria-label="Lihat semua project" data-depth="-18">
+        <span class="bob flex items-center">
+          <img src="/projects/after.png" alt="" class="thumb h-[68px] w-[68px] rounded-full border border-border bg-surface object-cover object-left" />
+          <span class="plus relative -ml-[14px] flex h-[68px] w-[68px] items-center justify-center rounded-full bg-primary text-white">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+          </span>
+        </span>
+        <span class="tip absolute left-1/2 top-full mt-12 whitespace-nowrap rounded-full border border-border bg-surface px-16 py-[6px] text-[13px] font-medium" aria-hidden="true">
+          Lihat semua project
+        </span>
       </a>
+
+      <h1 class="mx-auto mb-24 max-w-[18ch] text-[clamp(40px,5.5vw,76px)] font-semibold leading-[1.06] tracking-[-0.035em] text-balance">
+        Pelanggan sudah cari usahamu. Apa yang mereka temukan?
+      </h1>
+      <p class="mx-auto mb-32 max-w-[44ch] text-[18px] leading-[1.6] text-text-muted text-balance">
+        Kami bikin website yang membuat usahamu meyakinkan sejak pertama dibuka.
+      </p>
+
+      <div class="flex justify-center gap-12 max-sm:flex-col">
+        <a href="https://wa.me/6289506027877" target="_blank" rel="noopener noreferrer"
+          class="btn-glass btn-primary inline-flex h-[56px] items-center justify-center !rounded-full px-32 text-[16px] font-semibold">
+          Konsultasi Gratis
+        </a>
+        <a href="#portfolio"
+          class="btn-glass btn-secondary inline-flex h-[56px] items-center justify-center !rounded-full px-32 text-[16px] font-semibold">
+          Lihat Portfolio
+        </a>
+      </div>
     </div>
 
-    <!-- Kolom pencarian: memvisualkan hook "pelanggan sudah cari usahamu" -->
-   <div class="search mb-16 w-full rounded-panel border border-border" aria-hidden="true">
-      <svg class="mr-4" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" />
-      </svg>
-      <span class="query">sewa mobil kediri</span>
-      <span class="caret"></span>
+    <div class="relative mx-auto mt-64 max-w-[1120px] max-md:mt-40">
+      <!-- jendela browser -->
+      <div class="window mx-auto max-w-[920px] overflow-hidden rounded-[20px] border border-border bg-surface">
+        <div class="flex h-48 items-center gap-8 border-b border-border px-16" aria-hidden="true">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="mx-auto rounded-full border border-border px-32 py-[4px] text-[12px] text-text-muted">Contoh: redesain rental mobil</span>
+          <span class="w-[52px]"></span>
+        </div>
+        <div class="frame">
+          <BeforeAfterSlider
+            client:load
+            beforeImage="/projects/after.png"
+            afterImage="/projects/before.png"
+            beforeAlt="Sesudah: redesain website Angkasa Jaya dengan foto mobil, headline jelas, dan tombol pilih armada"
+            afterAlt="Sebelum: website lama Angkasa Jaya Sewa Mobil dengan banner besar dan teks kecil"
+          />
+        </div>
+      </div>
     </div>
-
-    <BeforeAfterSlider
-      client:load
-      beforeImage="/projects/after.png"
-      afterImage="/projects/before.png"
-      beforeAlt="Sebelum: website lama Angkasa Jaya Sewa Mobil dengan banner besar dan teks kecil"
-      afterAlt="Sesudah: redesain website Angkasa Jaya dengan foto mobil, headline jelas, dan tombol pilih armada"
-    />
-
-    <ul class="mt-32 grid grid-cols-3 gap-24 max-lg:grid-cols-1">
-      {masalah.map((item) => (
-        <li class="border-t border-current/50 pt-16">
-          <s class="block text-[14px] opacity-70">{item.sebelum}</s>
-          <strong class="mt-8 block text-[17px]">{item.sesudah}</strong>
-        </li>
-      ))}
-    </ul>
   </div>
 </section>
 
+<script>
+  const hero = document.getElementById('hero');
+  const floaters = hero?.querySelectorAll<HTMLElement>('.floater') ?? [];
+  const canMove = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
+
+  // parallax halus mengikuti kursor
+  const move = (x: number, y: number) =>
+    floaters.forEach((el) => {
+      const depth = Number(el.dataset.depth);
+      el.style.translate = `${x * depth}px ${y * depth}px`;
+    });
+
+  hero?.addEventListener('pointermove', (e) => {
+    if (!canMove.matches) return;
+    const r = hero.getBoundingClientRect();
+    // elemen yang sedang di-hover diam supaya gampang diklik
+    if ((e.target as Element).closest('.floater')) return;
+    move((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5);
+  });
+  hero?.addEventListener('pointerleave', () => move(0, 0));
+
+  // putaran melambat (bukan berhenti mendadak) saat hover atau fokus
+  const orbit = hero?.querySelector('.orbit');
+  const speed = (rate: number) =>
+    orbit?.querySelector('.spin')?.getAnimations().forEach((a) => a.updatePlaybackRate(rate));
+  ['pointerenter', 'focus'].forEach((ev) => orbit?.addEventListener(ev, () => speed(0.3)));
+  ['pointerleave', 'blur'].forEach((ev) => orbit?.addEventListener(ev, () => speed(1)));
+</script>
+
 <style>
-  .hero-grid {
+  /* titik + arsiran diagonal, warnanya ikut warna teks jadi otomatis ikut theme */
+  .bg-pattern {
     position: absolute;
     inset: 0;
     z-index: -1;
-    --line: color-mix(in srgb, currentColor 7%, transparent);
     background-image:
-      linear-gradient(to right, var(--line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-    background-size: 80px 80px;
+      radial-gradient(color-mix(in srgb, currentColor 18%, transparent) 1px, transparent 1.5px),
+      repeating-linear-gradient(45deg, color-mix(in srgb, currentColor 4%, transparent) 0 1px, transparent 1px 10px);
+    background-size: 28px 28px, auto;
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
   }
 
-  .search {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    box-sizing: border-box;
-    padding: 14px 20px;
+  .window { box-shadow: 0 40px 96px -40px rgb(16 16 16 / 0.35); }
+  .dot { width: 10px; height: 10px; border-radius: 999px; background: currentColor; opacity: 0.2; }
+  .frame :global([role='slider']) { border: 0; border-radius: 0; }
+
+  .floater { z-index: 2; transition: translate 0.5s ease-out; }
+  .floater:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+
+  .spin { animation: spin 18s linear infinite; }
+  .play { translate: -50% -50%; transition: scale 0.25s, background-color 0.25s; }
+  .orbit:is(:hover, :focus-visible) .play {
+    scale: 1.15;
+    background-color: color-mix(in srgb, currentColor 14%, transparent);
   }
 
-  .query {
-    white-space: nowrap;
-    overflow: hidden;
-    animation: type 1.6s steps(17) 0.4s both;
-  }
+  .bob { animation: float 6s ease-in-out infinite; }
+  .stack:is(:hover, :focus-visible) .bob { animation-play-state: paused; }
+  .thumb, .plus, .plus svg, .tip { transition: translate 0.3s, rotate 0.3s, opacity 0.3s; }
+  .thumb { rotate: 0deg; }
+  .stack:is(:hover, :focus-visible) .thumb { translate: -8px 0; rotate: -8deg; }
+  .stack:is(:hover, :focus-visible) .plus { translate: 4px 0; }
+  .stack:is(:hover, :focus-visible) .plus svg { rotate: 90deg; }
+  .tip { translate: -50% -4px; opacity: 0; pointer-events: none; }
+  .stack:is(:hover, :focus-visible) .tip { translate: -50% 0; opacity: 1; }
 
-  .caret {
-    width: 2px;
-    height: 20px;
-    background: currentColor;
-    animation: blink 1s step-end infinite;
-  }
-
-  #hero .container { animation: enter 500ms ease-out; }
-
-  @keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-  @keyframes blink { 50% { opacity: 0; } }
-  @keyframes enter { from { opacity: 0; transform: translateY(20px); } }
+  @keyframes spin { to { rotate: 360deg; } }
+  @keyframes float { 50% { translate: 0 -8px; } }
 
   @media (prefers-reduced-motion: reduce) {
-    .query, .caret, #hero .container { animation: none; }
+    .spin, .bob { animation: none; }
+    .floater, .play, .thumb, .plus, .plus svg, .tip { transition: none; }
   }
 </style>
