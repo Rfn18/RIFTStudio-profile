@@ -21,7 +21,7 @@ export default {
       current: 'currentColor',
     },
     fontFamily: {
-      sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+      sans: ['Archivo Variable', 'system-ui', '-apple-system', 'sans-serif'],
     },
     spacing: {
       0: '0',

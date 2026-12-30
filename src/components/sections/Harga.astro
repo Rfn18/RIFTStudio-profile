@@ -30,7 +30,6 @@ const included = ['Guide book penggunaan', 'Maintenance 3 bulan', 'Gratis 2 fitu
 
 <section id="harga" class="container py-128 max-lg:py-96 max-md:py-64">
   <div class="mb-64 max-md:mb-40">
-    <p class="mb-16 text-[13px] font-medium uppercase tracking-[0.16em] text-primary-text">Harga</p>
     <h2 class="max-w-[20ch] text-balance">Pilih sesuai tahap bisnismu.</h2>
   </div>
 
@@ -54,7 +53,7 @@ const included = ['Guide book penggunaan', 'Maintenance 3 bulan', 'Gratis 2 fitu
             {plan.originalPrice ? (
               <>
                 <span class="sr-only">Harga normal</span>
-                <s class="opacity-75">{plan.originalPrice}</s>
+                <s class:list={[plan.highlighted ? 'text-[#E0E4FC]' : 'opacity-75']}>{plan.originalPrice}</s>
               </>
             ) : (
               <span class="opacity-75">Sesuai kebutuhan</span>

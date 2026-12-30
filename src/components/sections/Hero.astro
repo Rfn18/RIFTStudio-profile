@@ -104,15 +104,12 @@ import BeforeAfterSlider from '../interactive/BeforeAfterSlider';
 </script>
 
 <style>
-  /* titik + arsiran diagonal, warnanya ikut warna teks jadi otomatis ikut theme */
   .bg-pattern {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-image:
-      radial-gradient(color-mix(in srgb, currentColor 18%, transparent) 1px, transparent 1.5px),
-      repeating-linear-gradient(45deg, color-mix(in srgb, currentColor 4%, transparent) 0 1px, transparent 1px 10px);
-    background-size: 28px 28px, auto;
+    background-image: radial-gradient(color-mix(in srgb, currentColor 18%, transparent) 1px, transparent 1.5px);
+    background-size: 28px 28px;
     mask-image: linear-gradient(to bottom, #000 55%, transparent);
   }
 
